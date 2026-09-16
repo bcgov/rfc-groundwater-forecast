@@ -2,7 +2,7 @@ dl_pgown_wl_data <- function(pgown_well_info, data_location) {
 
   message("Starting PGOWN data download...")
 
-  url <- "http://www.env.gov.bc.ca/wsd/data_searches/obswell/map/data/"
+  url <- "https://www.env.gov.bc.ca/wsd/data_searches/obswell/map/data/"
 
   well_list <- as.list(unique(pgown_well_info$Well))
 
