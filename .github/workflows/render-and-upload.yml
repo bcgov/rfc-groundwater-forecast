@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '0 20 * * *'  # Daily at noonish Pacific (18:00 UTC)
     - cron: '0 23 * * *'
-    - cron: '0 4 * * *'  # Daily at 8pm Pacific (03:00 UTC)
+    - cron: '0 3 * * *'  # Daily at 8pm Pacific (03:00 UTC)
   push:
     branches: [main]
 
