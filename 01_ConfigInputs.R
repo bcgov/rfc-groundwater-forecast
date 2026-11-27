@@ -23,6 +23,8 @@
 #
 # ==============================================================================
 
+Sys.setenv(TZ = "Etc/GMT-7")
+
 # Test if running on Github Actions
 is_github_actions <- Sys.getenv("GITHUB_ACTIONS") == "true"
 
@@ -163,5 +165,5 @@ options(digits = 3,
         warn = 0,
         timeout = 1200)
 
-Sys.setenv(TZ = "America/Vancouver")
+# Sys.setenv(TZ = "America/Vancouver")
 
