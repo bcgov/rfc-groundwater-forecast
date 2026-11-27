@@ -605,7 +605,7 @@ leaflet.extras::addBootstrapDependency() %>% # Add Bootstrap to be able to use a
                            onClick = JS("function(btn, map){ $('#infobox').modal('show'); }")
   )) %>% # Trigger the infobox
   htmlwidgets::appendContent(info.box)
-gw_map
+# gw_map
 
 htmlwidgets::saveWidget(widget = gw_map,
                         file = paste0(output_path, "/Groundwater_Level_Forecast_Map.html"),
