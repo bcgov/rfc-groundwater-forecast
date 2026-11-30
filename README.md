@@ -21,7 +21,7 @@ and [Report](https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_foreca
 
 This project is under development and will be subject to change. 
 
-This project is maintained by the River Forecast Centre in the Water Management Branch of the BC Ministry of Water, Land and Resource Stewardship.
+This project is maintained by the River Forecast Centre in the Water Management Branch of the BC Ministry of Water, Land and Natural Resource Operations.
 
 ### Getting Help or Reporting an Issue
 

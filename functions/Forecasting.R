@@ -2458,8 +2458,8 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
 
                         showtext_auto(TRUE)
 
-                        main_plot <- temp_graph_pdf +
-                          theme(text = element_text(family = "BCSans"))
+                        main_plot <- temp_graph_pdf #+
+                          # theme(text = element_text(family = "BCSans"))
 
 
                         legend_pdf <- plot_grid(plot_grid(legend_plot_pdf_1,
