@@ -109,7 +109,7 @@ for (i in Regional_group_list) {
                                            rfc_forecast_include,
                                            ensemble_forecast_data, deterministic_forecast_data,
                                            Missing_date_window, rfc_forecast_date_window,
-                                           generate_well_pdf)
+                                           generate_well_pdf = generate_well_pdf)
 
   # Save the csv output
   write_csv(Model_Forecasting_data, paste0(output_path, "/predictive_forecast_results_", i, ".csv"))

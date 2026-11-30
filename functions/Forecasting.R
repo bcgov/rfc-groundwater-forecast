@@ -2539,6 +2539,8 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                                                           "start_year" = start_year,
                                                           "table" = table_gt))
                         }, error = function(e) {
+                          message("PDF FAILED for well: ", y)
+                          message("Error: ", conditionMessage(e))
                         })
 
 
