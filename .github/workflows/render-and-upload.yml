@@ -72,6 +72,13 @@ jobs:
       - name: Install latex packages with tinytex
         run: Rscript -e 'tinytex::tlmgr_install(c("anyfontsize", "fontspec", "xcolor", "tikz", "graphicx", "caption", "booktabs", "multirow", "longtable", "colortbl", "hyperref","wrapfig", "multicol"))'
 
+      - name: Install BC Sans fonts
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cp docs/fonts/*.ttf ~/.local/share/fonts/
+          fc-cache -f -v
+          fc-list | grep -i "BCSans"
+
       - name: Run forecasting R scripts
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
