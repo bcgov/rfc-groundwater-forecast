@@ -2566,16 +2566,11 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                         # Render the document
                         tryCatch({
                           rmarkdown::render(
-                            # input = tmp_rmd,
-                            # output_file = paste0(y, "_Model_Forecast.pdf"),
-                            # output_dir = output_path,
-                            # knit_root_dir = tmp_dir,
-                            # intermediates_dir = tmp_dir,
                             input = tmp_rmd,
                             output_file = paste0(y, "_Model_Forecast.pdf"),
-                            output_dir = output_path,
+                            output_dir = tmp_dir, #output_path,
                             knit_root_dir = tmp_dir,
-                            intermediates_dir = int_dir,
+                            intermediates_dir = tmp_dir, #int_dir
                             envir = new.env(),
                             params = list("well_id" = y[[1]],
                                           "well_location" = location,
@@ -2588,7 +2583,7 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                                           "table" = table_gt,
                                           "plot_file" = normalizePath(
                                             file.path(tmp_dir,
-                                                      paste0("Well_", y, "_plot.pdf")),
+                                                      paste0("Well_", y, "_plot.p")),
                                             winslash = "/")))
                         }, error = function(e) {
                           message("PDF FAILED for well: ", y)
