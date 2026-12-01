@@ -2499,7 +2499,7 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
 
                         # Save the plot to read back in.
                         ggsave(
-                          filename = file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
+                          filename = file.path(tmp_dir, paste0("Well_", y, "_plot.png")),
                           plot = plot_pdf,
                           # device = cairo_pdf,
                           width = 10,
