@@ -2548,7 +2548,7 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
 
                         file.copy(
                           file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
-                          int_dir,
+                          file.path(int_dir, paste0("Well_", y, "_plot.pdf")),
                           overwrite = TRUE
                         )
 
@@ -2557,12 +2557,18 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
 
                         # Render the document
                         tryCatch({
-                          rmarkdown::render(input = tmp_rmd,
-                                            output_file = paste0(y, "_Model_Forecast.pdf"),
-                                            output_dir = output_path,
-                                            knit_root_dir = tmp_dir,
-                                            intermediates_dir = int_dir,
-                                            envir = new.env(),
+                          rmarkdown::render(
+                            input = tmp_rmd,
+                            output_file = paste0(y, "_Model_Forecast.pdf"),
+                            output_dir = output_path,
+                            knit_root_dir = tmp_dir,
+                            intermediates_dir = tmp_dir,
+                            # input = tmp_rmd,
+                            # output_file = paste0(y, "_Model_Forecast.pdf"),
+                            # output_dir = output_path,
+                            # knit_root_dir = tmp_dir,
+                            # intermediates_dir = int_dir,
+                            envir = new.env(),
                                             params = list("well_id" = y[[1]],
                                                           "well_location" = location,
                                                           "well_tag_number" = pgown_well_info_Well_info$Well_Tag_number,
