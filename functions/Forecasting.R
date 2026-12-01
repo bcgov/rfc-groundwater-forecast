@@ -2499,9 +2499,9 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
 
                         # Save the plot to read back in.
                         ggsave(
-                          filename = file.path(tmp_dir, paste0("Well_", y, "_plot.png")),
+                          filename = file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
                           plot = plot_pdf,
-                          # device = cairo_pdf,
+                          device = cairo_pdf,
                           width = 10,
                           height = 4
                         )
@@ -2566,26 +2566,30 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                         # Render the document
                         tryCatch({
                           rmarkdown::render(
-                            input = tmp_rmd,
-                            output_file = paste0(y, "_Model_Forecast.pdf"),
-                            output_dir = output_path,
-                            knit_root_dir = tmp_dir,
-                            intermediates_dir = tmp_dir,
                             # input = tmp_rmd,
                             # output_file = paste0(y, "_Model_Forecast.pdf"),
                             # output_dir = output_path,
                             # knit_root_dir = tmp_dir,
-                            # intermediates_dir = int_dir,
+                            # intermediates_dir = tmp_dir,
+                            input = tmp_rmd,
+                            output_file = paste0(y, "_Model_Forecast.pdf"),
+                            output_dir = output_path,
+                            knit_root_dir = tmp_dir,
+                            intermediates_dir = int_dir,
                             envir = new.env(),
-                                            params = list("well_id" = y[[1]],
-                                                          "well_location" = location,
-                                                          "well_tag_number" = pgown_well_info_Well_info$Well_Tag_number,
-                                                          "aquifer_num" = pgown_well_info_Well_info$aquifer_id,
-                                                          "aquifer_type" = pgown_well_info_Well_info$aquifer_material,
-                                                          "model_type" = paste0(recharge_type_2, "-Dominated Model"),
-                                                          "latest_date" = last_date,
-                                                          "start_year" = start_year,
-                                                          "table" = table_gt))
+                            params = list("well_id" = y[[1]],
+                                          "well_location" = location,
+                                          "well_tag_number" = pgown_well_info_Well_info$Well_Tag_number,
+                                          "aquifer_num" = pgown_well_info_Well_info$aquifer_id,
+                                          "aquifer_type" = pgown_well_info_Well_info$aquifer_material,
+                                          "model_type" = paste0(recharge_type_2, "-Dominated Model"),
+                                          "latest_date" = last_date,
+                                          "start_year" = start_year,
+                                          "table" = table_gt,
+                                          "plot_file" = normalizePath(
+                                            file.path(tmp_dir,
+                                                      paste0("Well_", y, "_plot.pdf")),
+                                            winslash = "/")))
                         }, error = function(e) {
                           message("PDF FAILED for well: ", y)
                           message("Error: ", conditionMessage(e))

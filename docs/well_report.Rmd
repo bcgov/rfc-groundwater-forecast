@@ -15,6 +15,7 @@ params:
   latest_date: NULL
   start_year: NULL
   table: NULL
+  plot_file: NULL
 header-includes:
   - \usepackage{multicol}
 ---
@@ -40,7 +41,7 @@ library(gt)
 \begin{center}
 \begin{minipage}[t]{0.48\textwidth}
 \centering
-\includegraphics[width=8in]{Well_`r params$well_id`_plot.png}
+\includegraphics[width=8in]{`r params$plot_file`}
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.48\textwidth}

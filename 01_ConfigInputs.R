@@ -166,4 +166,5 @@ options(digits = 3,
         timeout = 1200)
 
 # Sys.setenv(TZ = "America/Vancouver")
+message(paste0("CURRENT TIME IS... ", Sys.time()))
 
