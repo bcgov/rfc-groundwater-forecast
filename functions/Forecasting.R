@@ -2546,12 +2546,19 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                         message("int_dir contents")
                         print(list.files(int_dir))
 
+                        # file.copy(
+                        #   file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
+                        #   file.path(int_dir, paste0("Well_", y, "_plot.pdf")),
+                        #   overwrite = TRUE
+                        # )
+
                         file.copy(
-                          file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
-                          file.path(int_dir, paste0("Well_", y, "_plot.pdf")),
+                          from = file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
+                          to = file.path(getwd(), paste0("Well_", y, "_plot.pdf")),
                           overwrite = TRUE
                         )
 
+                        message("Copied plot to: ", getwd())
                         #######
 
 
