@@ -2583,7 +2583,7 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                                           "table" = table_gt,
                                           "plot_file" = normalizePath(
                                             file.path(tmp_dir,
-                                                      paste0("Well_", y, "_plot.p")),
+                                                      paste0("Well_", y, "_plot.pdf")),
                                             winslash = "/")))
                         }, error = function(e) {
                           message("PDF FAILED for well: ", y)
