@@ -2523,44 +2523,44 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                         tmp_rmd <- file.path(tmp_dir, "well_report.Rmd")
 
 
-                        #######
-                        file.info(
-                          file.path(tmp_dir, paste0("Well_", y, "_plot.pdf"))
-                        )$size
-
-
-                        plot_file <- file.path(tmp_dir, paste0("Well_", y, "_plot.pdf"))
-
-                        message("Plot file:")
-                        message(plot_file)
-
-                        message("Exists:")
-                        print(file.exists(plot_file))
-
-                        if (file.exists(plot_file)) {
-                          print(file.info(plot_file)[c("size")])
-                        }
-
-                        message("tmp_dir contents")
-                        print(list.files(tmp_dir))
-
-                        message("int_dir contents")
-                        print(list.files(int_dir))
-
+                        ##
+                        # file.info(
+                        #   file.path(tmp_dir, paste0("Well_", y, "_plot.pdf"))
+                        # )$size
+                        #
+                        #
+                        # plot_file <- file.path(tmp_dir, paste0("Well_", y, "_plot.pdf"))
+                        #
+                        # message("Plot file:")
+                        # message(plot_file)
+                        #
+                        # message("Exists:")
+                        # print(file.exists(plot_file))
+                        #
+                        # if (file.exists(plot_file)) {
+                        #   print(file.info(plot_file)[c("size")])
+                        # }
+                        #
+                        # message("tmp_dir contents")
+                        # print(list.files(tmp_dir))
+                        #
+                        # message("int_dir contents")
+                        # print(list.files(int_dir))
+                        #
+                        # # file.copy(
+                        # #   file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
+                        # #   file.path(int_dir, paste0("Well_", y, "_plot.pdf")),
+                        # #   overwrite = TRUE
+                        # # )
+                        #
                         # file.copy(
-                        #   file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
-                        #   file.path(int_dir, paste0("Well_", y, "_plot.pdf")),
+                        #   from = file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
+                        #   to = file.path(getwd(), paste0("Well_", y, "_plot.pdf")),
                         #   overwrite = TRUE
                         # )
-
-                        file.copy(
-                          from = file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
-                          to = file.path(getwd(), paste0("Well_", y, "_plot.pdf")),
-                          overwrite = TRUE
-                        )
-
-                        message("Copied plot to: ", getwd())
-                        #######
+                        #
+                        # message("Copied plot to: ", getwd())
+                        ###
 
 
                         # Render the document
