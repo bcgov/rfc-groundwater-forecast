@@ -2506,6 +2506,21 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                           height = 4
                         )
 
+                        #################
+                        tools::file_path_sans_ext(
+                          file.path(tmp_dir, paste0("Well_", y, "_plot.pdf"))
+                        )
+
+                        system(
+                          paste(
+                            "pdfinfo",
+                            shQuote(file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")))
+                          )
+                        )
+
+
+                        #############
+
                         # options(browser = "/usr/bin/chromium-browser")
                         # gtsave(
                         #   file.path(tmp_dir, paste0("Well_", y, "_table.png")),
