@@ -2521,6 +2521,40 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                         # Path to copied Rmd
                         tmp_rmd <- file.path(tmp_dir, "well_report.Rmd")
 
+
+                        #######
+                        file.info(
+                          file.path(tmp_dir, paste0("Well_", y, "_plot.pdf"))
+                        )$size
+
+
+                        plot_file <- file.path(tmp_dir, paste0("Well_", y, "_plot.pdf"))
+
+                        message("Plot file:")
+                        message(plot_file)
+
+                        message("Exists:")
+                        print(file.exists(plot_file))
+
+                        if (file.exists(plot_file)) {
+                          print(file.info(plot_file)[c("size")])
+                        }
+
+                        message("tmp_dir contents")
+                        print(list.files(tmp_dir))
+
+                        message("int_dir contents")
+                        print(list.files(int_dir))
+
+                        file.copy(
+                          file.path(tmp_dir, paste0("Well_", y, "_plot.pdf")),
+                          int_dir,
+                          overwrite = TRUE
+                        )
+
+                        #######
+
+
                         # Render the document
                         tryCatch({
                           rmarkdown::render(input = tmp_rmd,
