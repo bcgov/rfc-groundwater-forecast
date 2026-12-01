@@ -2585,6 +2585,14 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                                             file.path(tmp_dir,
                                                       paste0("Well_", y, "_plot.pdf")),
                                             winslash = "/")))
+
+                          pdf_file <- file.path(tmp_dir, paste0(y, "_Model_Forecast.pdf"))
+
+                          file.copy(
+                            pdf_file,
+                            file.path(output_path, paste0(y, "_Model_Forecast.pdf")),
+                            overwrite = TRUE
+                          )
                         }, error = function(e) {
                           message("PDF FAILED for well: ", y)
                           message("Error: ", conditionMessage(e))
