@@ -1,3 +1,33 @@
+download_pgown <- function(url, max_attempts = 5, wait = 10) {
+
+  for (i in seq_len(max_attempts)) {
+
+    result <- tryCatch(
+      read.csv(url),
+      error = function(e) e
+    )
+
+    if (!inherits(result, "error")) {
+      return(result)
+    }
+
+    message(
+      sprintf(
+        "Download failed (%s) attempt %s/%s",
+        basename(url), i, max_attempts
+      )
+    )
+
+    Sys.sleep(wait)
+  }
+
+  stop(sprintf(
+    "Failed after %s attempts: %s",
+    max_attempts,
+    url
+  ))
+}
+
 dl_pgown_wl_data <- function(pgown_well_info, data_location) {
 
   message("Starting PGOWN data download...")
@@ -9,7 +39,12 @@ dl_pgown_wl_data <- function(pgown_well_info, data_location) {
   #### Download groundwater level data ####
   pgown_data <- lapply(well_list, function(wellname) {
     welltype <- "data"  # or "recent" (one year); "average" (daily, date format is different)
-    read.csv(paste0(url, wellname, "-", welltype, ".csv"))
+    # read.csv(paste0(url, wellname, "-", welltype, ".csv"))
+    download_pgown(
+      paste0(url, wellname, "-", welltype, ".csv"),
+      max_attempts = 5,
+      wait = 15
+    )
   }) %>%
     bind_rows() %>%
     mutate(Date = as.Date(Time)) %>%
