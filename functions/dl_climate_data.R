@@ -1,3 +1,44 @@
+download_climate <- function(station_id,
+                             max_attempts = 5,
+                             wait = 15) {
+
+  for (i in seq_len(max_attempts)) {
+
+    result <- tryCatch(
+      weather_dl(
+        station_ids = station_id,
+        interval = "day",
+        start = "2004-01-01"
+      ),
+      error = function(e) e
+    )
+
+    if (!inherits(result, "error")) {
+      return(result)
+    }
+
+    message(
+      sprintf(
+        "Climate download failed (%s) attempt %s/%s",
+        station_id,
+        i,
+        max_attempts
+      )
+    )
+
+    Sys.sleep(wait)
+  }
+
+  stop(
+    sprintf(
+      "Failed after %s attempts: %s",
+      max_attempts,
+      station_id
+    )
+  )
+}
+
+
 dl_climate_data <- function(pgown_well_info, data_location) {
 
   message("Starting climate data download...")
@@ -18,7 +59,12 @@ dl_climate_data <- function(pgown_well_info, data_location) {
 
   #### Download climate data ####
   climate_dl <- lapply(weathercan_station_list, function(Climate_station_Id) {
-    weather_dl(station_ids = Climate_station_Id, interval = "day", start = "2004-01-01")
+    # weather_dl(station_ids = Climate_station_Id, interval = "day", start = "2004-01-01")
+    download_climate(
+      station_id = Climate_station_Id,
+      max_attempts = 5,
+      wait = 15
+    )
   }) %>%
     bind_rows()
 
