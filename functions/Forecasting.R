@@ -413,63 +413,63 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                           # model_file <- paste0(model_path, "ANN_Model_", y, "_", x, ".Rdata")
                           # load(model_file)
 
-                          # download_model <- function(model_file,
-                          #                            max_attempts = 5,
-                          #                            wait = 15) {
-                          #
-                          #   tmp_rdata <- tempfile(fileext = ".RData")
-                          #
-                          #   for (i in seq_len(max_attempts)) {
-                          #
-                          #     result <- tryCatch({
-                          #
-                          #       download.file(model_file,
-                          #                     destfile = tmp_rdata,
-                          #                     mode = "wb",
-                          #                     quiet = TRUE)
-                          #
-                          #       load(tmp_rdata)
-                          #
-                          #       TRUE
-                          #
-                          #     }, error = function(e) e)
-                          #
-                          #     if (!inherits(result, "error")) {
-                          #       return(invisible(TRUE))
-                          #     }
-                          #
-                          #     message(
-                          #       sprintf(
-                          #         "Model download failed (%s) attempt %s/%s",
-                          #         basename(model_file),
-                          #         i,
-                          #         max_attempts
-                          #       )
-                          #     )
-                          #
-                          #     Sys.sleep(wait)
-                          #   }
-                          #
-                          #   stop(
-                          #     sprintf(
-                          #       "Failed after %s attempts: %s",
-                          #       max_attempts,
-                          #       model_file
-                          #     )
-                          #   )
-                          # }
-                          #
-                          # model_file <- paste0(
-                          #   "https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/",
-                          #   "ANN_Model_", y[[1]], "_", x, ".Rdata"
-                          # )
-                          # download_model(model_file)
+                          download_model <- function(model_file,
+                                                     max_attempts = 5,
+                                                     wait = 15) {
 
+                            tmp_rdata <- tempfile(fileext = ".RData")
 
-                          model_file <- paste0("https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/", "ANN_Model_", y[[1]], "_", x, ".Rdata") #AWS
-                          tmp_rdata <- tempfile(fileext = ".RData") # Create unique temp file per task
-                          download.file(model_file, destfile = tmp_rdata, mode = "wb") # Safely download the file and load it
+                            for (i in seq_len(max_attempts)) {
+
+                              result <- tryCatch({
+
+                                download.file(
+                                  model_file,
+                                  destfile = tmp_rdata,
+                                  mode = "wb",
+                                  quiet = TRUE
+                                )
+
+                                tmp_rdata
+
+                              }, error = function(e) e)
+
+                              if (!inherits(result, "error")) {
+                                return(result)
+                              }
+
+                              message(
+                                sprintf(
+                                  "Model download failed (%s) attempt %s/%s",
+                                  basename(model_file),
+                                  i,
+                                  max_attempts
+                                )
+                              )
+
+                              Sys.sleep(wait)
+                            }
+
+                            stop(
+                              sprintf(
+                                "Failed after %s attempts: %s",
+                                max_attempts,
+                                model_file
+                              )
+                            )
+                          }
+                          model_file <- paste0(
+                            "https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/",
+                            "ANN_Model_", y[[1]], "_", x, ".Rdata"
+                          )
+                          tmp_rdata <- download_model(model_file)
                           load(tmp_rdata)
+
+
+                          # model_file <- paste0("https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/", "ANN_Model_", y[[1]], "_", x, ".Rdata") #AWS
+                          # tmp_rdata <- tempfile(fileext = ".RData") # Create unique temp file per task
+                          # download.file(model_file, destfile = tmp_rdata, mode = "wb") # Safely download the file and load it
+                          # load(tmp_rdata)
 
 
                           # Calculate the mean and standard deviation of the variables by day
@@ -921,62 +921,62 @@ forecast_model <- function(Time_series_data, forecast_days, num_cores,
                           # model_file <- paste0(model_path, "ANN_Model_", y, "_", x, ".Rdata")
                           # load(model_file)
 
-                          # download_model <- function(model_file,
-                          #                            max_attempts = 5,
-                          #                            wait = 15) {
-                          #
-                          #   tmp_rdata <- tempfile(fileext = ".RData")
-                          #
-                          #   for (i in seq_len(max_attempts)) {
-                          #
-                          #     result <- tryCatch({
-                          #
-                          #       download.file(model_file,
-                          #                     destfile = tmp_rdata,
-                          #                     mode = "wb",
-                          #                     quiet = TRUE)
-                          #
-                          #       load(tmp_rdata)
-                          #
-                          #       TRUE
-                          #
-                          #     }, error = function(e) e)
-                          #
-                          #     if (!inherits(result, "error")) {
-                          #       return(invisible(TRUE))
-                          #     }
-                          #
-                          #     message(
-                          #       sprintf(
-                          #         "Model download failed (%s) attempt %s/%s",
-                          #         basename(model_file),
-                          #         i,
-                          #         max_attempts
-                          #       )
-                          #     )
-                          #
-                          #     Sys.sleep(wait)
-                          #   }
-                          #
-                          #   stop(
-                          #     sprintf(
-                          #       "Failed after %s attempts: %s",
-                          #       max_attempts,
-                          #       model_file
-                          #     )
-                          #   )
-                          # }
-                          #
-                          # model_file <- paste0(
-                          #   "https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/",
-                          #   "ANN_Model_", y[[1]], "_", x, ".Rdata"
-                          # )
-                          # download_model(model_file)
+                          download_model <- function(model_file,
+                                                     max_attempts = 5,
+                                                     wait = 15) {
 
-                          model_file <- paste0("https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/", "ANN_Model_", y[[1]], "_", x, ".Rdata") #AWS
-                          tmp_rdata <- tempfile(fileext = ".RData") # Create unique temp file per task
-                          download.file(model_file, destfile = tmp_rdata, mode = "wb") # Safely download the file and load it
+                            tmp_rdata <- tempfile(fileext = ".RData")
+
+                            for (i in seq_len(max_attempts)) {
+
+                              result <- tryCatch({
+
+                                download.file(
+                                  model_file,
+                                  destfile = tmp_rdata,
+                                  mode = "wb",
+                                  quiet = TRUE
+                                )
+
+                                tmp_rdata
+
+                              }, error = function(e) e)
+
+                              if (!inherits(result, "error")) {
+                                return(result)
+                              }
+
+                              message(
+                                sprintf(
+                                  "Model download failed (%s) attempt %s/%s",
+                                  basename(model_file),
+                                  i,
+                                  max_attempts
+                                )
+                              )
+
+                              Sys.sleep(wait)
+                            }
+
+                            stop(
+                              sprintf(
+                                "Failed after %s attempts: %s",
+                                max_attempts,
+                                model_file
+                              )
+                            )
+                          }
+                          model_file <- paste0(
+                            "https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/",
+                            "ANN_Model_", y[[1]], "_", x, ".Rdata"
+                          )
+                          tmp_rdata <- download_model(model_file)
                           load(tmp_rdata)
+
+                          # model_file <- paste0("https://nrs.objectstore.gov.bc.ca/rfc-conditions/groundwater_forecast/models/", "ANN_Model_", y[[1]], "_", x, ".Rdata") #AWS
+                          # tmp_rdata <- tempfile(fileext = ".RData") # Create unique temp file per task
+                          # download.file(model_file, destfile = tmp_rdata, mode = "wb") # Safely download the file and load it
+                          # load(tmp_rdata)
 
 
                           # Calculate the mean and standard deviation of the variables by day
