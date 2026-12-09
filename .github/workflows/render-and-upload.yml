@@ -2,8 +2,8 @@ name: Groundwater Level Forecast Modeling
 
 on:
   schedule:
-    - cron: '0 20 * * *'  # Daily at noonish Pacific (18:00 UTC)
-    - cron: '0 23 * * *'
+    - cron: '0 18 * * *'  # Daily at noonish Pacific (18:00 UTC)
+    - cron: '0 22 * * *'
     - cron: '0 3 * * *'  # Daily at 8pm Pacific (03:00 UTC)
   push:
     branches: [main]
@@ -75,13 +75,13 @@ jobs:
       - name: Update TinyTeX
         run: Rscript -e 'tinytex::tlmgr_update()'
 
-      # - name: Install BC Sans fonts
-      #   run: |
-      #     mkdir -p ~/.local/share/fonts
-      #     cp docs/fonts/*.ttf ~/.local/share/fonts/
-      #     fc-cache -f -v
-      #     fc-list | grep -i "BCSans"
-      #
+      - name: Install BC Sans fonts
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cp docs/fonts/*.ttf ~/.local/share/fonts/
+          fc-cache -f -v
+          fc-list | grep -i "BCSans"
+
       # - name: Test BC Sans font
       #   run: |
       #     fc-match "BC Sans"
